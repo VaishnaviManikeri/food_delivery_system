@@ -1,0 +1,460 @@
+/* Base Styles */
+.navbar {
+    padding: 20px 4vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    background-color: white;
+    z-index: 1000;
+    margin-bottom: 20px;
+    box-shadow: none;
+    border: none;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+}
+
+.navbar .logo {
+    width: 150px;
+    height: auto;
+    transition: width 0.3s ease;
+    /* Remove filter to show original logo color on white background */
+}
+
+/* Increased spacing between nav links */
+.navbar-menu {
+    display: flex;
+    list-style: none;
+    gap: 45px;
+    padding: 0;
+    margin: 0;
+}
+
+.navbar-menu li a {
+    color: #49557e;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s, border-bottom 0.3s;
+    cursor: pointer;
+    display: inline-block;
+    padding-bottom: 5px;
+    position: relative;
+}
+
+/* Cool underline animation on hover */
+.navbar-menu li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: tomato;
+    transition: width 0.3s ease;
+}
+
+.navbar-menu li a:hover::after {
+    width: 100%;
+}
+
+.navbar-menu li a:hover {
+    color: tomato;
+}
+
+.navbar-menu .active {
+    color: tomato;
+    border-bottom: 2px solid tomato;
+    padding-bottom: 5px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+.navbar-right button {
+    background: transparent;
+    font-size: 16px;
+    color: #49557e;
+    border: 1px solid tomato;
+    padding: 10px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.navbar-right button:hover {
+    background-color: #fff4f2;
+    transform: scale(1.05);
+    border-color: tomato;
+    color: tomato;
+}
+
+.navbar-search-icon {
+    position: relative;
+    cursor: pointer;
+}
+
+.navbar-search-icon img {
+    /* Remove filter to show original icon color */
+}
+
+.navbar-search-icon .dot {
+    position: absolute;
+    min-width: 10px;
+    min-height: 10px;
+    background-color: tomato;
+    border-radius: 50%;
+    top: -8px;
+    right: -8px;
+}
+
+.search-icon {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.search-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Hamburger Menu Styles */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #49557e;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* Large Desktop Styles (1200px and above) */
+@media (min-width: 1200px) {
+    .navbar {
+        margin-bottom: 30px;
+    }
+    
+    .navbar-menu {
+        gap: 60px;
+    }
+    
+    .navbar-menu li a {
+        font-size: 20px;
+    }
+    
+    .navbar-right {
+        gap: 50px;
+    }
+    
+    .navbar .logo {
+        width: 170px;
+    }
+}
+
+/* Desktop Styles (992px - 1199px) */
+@media (max-width: 1199px) and (min-width: 992px) {
+    .navbar {
+        margin-bottom: 25px;
+    }
+    
+    .navbar-menu {
+        gap: 50px;
+    }
+    
+    .navbar-menu li a {
+        font-size: 18px;
+    }
+    
+    .navbar-right {
+        gap: 40px;
+    }
+}
+
+/* Tablet Styles (768px - 991px) */
+@media (max-width: 991px) {
+    .navbar {
+        padding: 15px 5vw;
+        margin-bottom: 20px;
+    }
+    
+    .navbar .logo {
+        width: 130px;
+    }
+    
+    .navbar-menu {
+        gap: 35px;
+    }
+    
+    .navbar-menu li a {
+        font-size: 16px;
+    }
+    
+    .navbar-right {
+        gap: 25px;
+    }
+    
+    .navbar-right img {
+        width: 22px;
+        height: auto;
+    }
+    
+    .navbar-right button {
+        padding: 8px 22px;
+        font-size: 14px;
+    }
+}
+
+/* Small Tablet/Large Mobile Styles (576px - 767px) */
+@media (max-width: 767px) {
+    .navbar {
+        padding: 12px 4vw;
+        margin-bottom: 15px;
+    }
+    
+    .navbar .logo {
+        width: 110px;
+    }
+    
+    .navbar-right {
+        gap: 20px;
+    }
+    
+    .navbar-right img {
+        width: 20px;
+    }
+    
+    .navbar-right button {
+        padding: 6px 18px;
+        font-size: 13px;
+    }
+    
+    .search-icon {
+        display: none;
+    }
+}
+
+/* Mobile Styles (up to 767px) - Hamburger Menu */
+@media (max-width: 767px) {
+    .hamburger {
+        display: flex;
+    }
+    
+    .navbar-menu {
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 75%;
+        max-width: 350px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        padding: 100px 35px 40px;
+        gap: 30px;
+        transition: 0.3s ease-in-out;
+        z-index: 1000;
+        box-shadow: 5px 0 25px rgba(0, 0, 0, 0.15);
+        margin: 0;
+        overflow-y: auto;
+    }
+    
+    /* Increased spacing on mobile menu */
+    .navbar-menu.mobile-open {
+        left: 0;
+    }
+    
+    /* Menu link colors for mobile */
+    .navbar-menu li a {
+        font-size: 20px;
+        display: block;
+        padding: 12px 0;
+        font-weight: 500;
+        color: #49557e;
+    }
+    
+    .navbar-menu li a::after {
+        background-color: tomato;
+    }
+    
+    .navbar-menu li a:hover {
+        color: tomato;
+    }
+    
+    .navbar-menu .active {
+        color: tomato;
+        border-bottom: 2px solid tomato;
+    }
+    
+    /* Overlay when menu is open */
+    .navbar-menu.mobile-open::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: -1;
+        animation: fadeIn 0.3s ease;
+    }
+}
+
+/* Small Mobile Devices (376px - 480px) */
+@media (max-width: 480px) {
+    .navbar {
+        padding: 10px 4vw;
+        margin-bottom: 12px;
+    }
+    
+    .navbar .logo {
+        width: 90px;
+    }
+    
+    .navbar-right {
+        gap: 12px;
+    }
+    
+    .navbar-right img {
+        width: 18px;
+    }
+    
+    .navbar-right button {
+        padding: 5px 14px;
+        font-size: 12px;
+    }
+    
+    .navbar-menu {
+        width: 85%;
+        padding: 90px 25px 30px;
+        gap: 25px;
+    }
+    
+    .navbar-menu li a {
+        font-size: 18px;
+        padding: 10px 0;
+    }
+}
+
+/* Extra Small Devices (up to 375px) */
+@media (max-width: 375px) {
+    .navbar {
+        margin-bottom: 10px;
+    }
+    
+    .navbar .logo {
+        width: 80px;
+    }
+    
+    .navbar-right {
+        gap: 10px;
+    }
+    
+    .navbar-right button {
+        padding: 4px 12px;
+        font-size: 11px;
+    }
+    
+    .navbar-right img {
+        width: 16px;
+    }
+    
+    .navbar-menu li a {
+        font-size: 17px;
+        padding: 8px 0;
+    }
+}
+
+/* Landscape Mode for Mobile */
+@media (max-height: 550px) and (orientation: landscape) {
+    .navbar {
+        margin-bottom: 10px;
+    }
+    
+    .navbar-menu {
+        padding: 70px 30px 20px;
+        gap: 15px;
+    }
+    
+    .navbar-menu li a {
+        padding: 6px 0;
+        font-size: 16px;
+    }
+}
+
+/* Animation for overlay */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .navbar-menu li a {
+        padding: 12px 0;
+    }
+    
+    .navbar-right button,
+    .hamburger,
+    .search-icon,
+    .navbar-search-icon {
+        cursor: default;
+    }
+}
+
+/* High-resolution screens */
+@media (min-width: 1600px) {
+    .navbar {
+        padding: 25px 8vw;
+        margin-bottom: 40px;
+    }
+    
+    .navbar-menu {
+        gap: 80px;
+    }
+    
+    .navbar-menu li a {
+        font-size: 22px;
+    }
+    
+    .navbar .logo {
+        width: 190px;
+    }
+    
+    .navbar-right {
+        gap: 60px;
+    }
+    
+    .navbar-right button {
+        padding: 12px 38px;
+        font-size: 18px;
+    }
+}
